@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  mariadb:
+    image: mariadb:11.4
+    container_name: myapp-mariadb
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: rootpass
+      MARIADB_DATABASE: myapp
+      MARIADB_USER: sgh
+      MARIADB_PASSWORD: sgh123
+      TZ: Asia/Seoul
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+volumes:
+  mariadb_data:
+
+
+
